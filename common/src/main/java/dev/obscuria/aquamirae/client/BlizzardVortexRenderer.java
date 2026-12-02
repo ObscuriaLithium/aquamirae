@@ -3,7 +3,7 @@ package dev.obscuria.aquamirae.client;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import dev.obscuria.aquamirae.Aquamirae;
+import dev.obscuria.aquamirae.AquamiraeHelper;
 import dev.obscuria.fragmentum.content.util.color.ARGB;
 import dev.obscuria.fragmentum.content.util.color.Colors;
 import net.minecraft.client.Camera;
@@ -161,6 +161,6 @@ public final class BlizzardVortexRenderer {
 
     private boolean isActive(ClientLevel level, BlockPos pos) {
         if (!level.isRaining()) return false;
-        return level.getBiome(pos).is(Aquamirae.id("ice_maze"));
+        return AquamiraeHelper.isIceMazeAt(level, pos);
     }
 }

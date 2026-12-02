@@ -1,5 +1,6 @@
 package dev.obscuria.aquamirae.common.region.feature;
 
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.common.region.feature.config.IceWallsConfig;
 import dev.obscuria.aquamirae.common.region.noise.PackedNoise;
 import net.minecraft.core.BlockPos;
@@ -31,10 +32,13 @@ public class IceWallsFeature extends Feature<IceWallsConfig> {
                 pos.set(x, context.chunkGenerator().getSeaLevel() - 1, z);
 
                 if (!level.getBiome(pos).is(config.biomeMask())) continue;
+                var regionFactor = IceMazeRegion.sampleFactor(x, z);
+                if (regionFactor <= 0.0f) continue;
+
                 var paletteNoise = config.wallLayer2().noise().value();
-                var layer1Height = (int) (config.wallLayer1Height() * config.wallLayer1().sample(x, z));
-                var layer2Height = (int) (config.wallLayer2Height() * config.wallLayer2().sample(x, z));
-                var isGround =  config.groundMask().test(x, z);
+                var layer1Height = Math.round(config.wallLayer1Height() * config.wallLayer1().sample(x, z) * regionFactor);
+                var layer2Height = Math.round(config.wallLayer2Height() * config.wallLayer2().sample(x, z) * regionFactor);
+                var isGround = regionFactor > 0.15f && config.groundMask().test(x, z);
                 fragment(level, pos, paletteNoise, Math.max(layer1Height, layer2Height), isGround);
             }
         }

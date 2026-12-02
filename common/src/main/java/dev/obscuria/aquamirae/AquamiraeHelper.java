@@ -1,5 +1,6 @@
 package dev.obscuria.aquamirae;
 
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeBiomeTags;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeEntityTypeTags;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,8 @@ public final class AquamiraeHelper {
     }
 
     public static boolean isIceMazeAt(LevelReader level, BlockPos pos) {
-        return level.getBiome(pos).is(AquamiraeBiomeTags.ICE_MAZE);
+        return level.getBiome(pos).is(AquamiraeBiomeTags.ICE_MAZE)
+                && IceMazeRegion.isRegionAt(pos.getX(), pos.getZ());
     }
 
     public static boolean isAffectedByDepthsFury(@Nullable Entity entity) {

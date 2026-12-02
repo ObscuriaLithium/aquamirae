@@ -51,6 +51,8 @@ public final class ConfigScreenBuilder {
                 .title(Component.literal("Aquamirae Options"))
                 .category(categoryBuilder("world")
                         .option(Opts.biomeIdList(CommonConfig.ICE_MAZE_BIOMES, "#aquamirae:ice_maze").webpImage(IMAGE_ICE_MAZE).worldReloadHint().build())
+                        .option(Opts.doubleSlider(CommonConfig.ICE_MAZE_COVERAGE, 0, 1, 0.01, ValueFormat.PERCENT).worldReloadHint().build())
+                        .option(Opts.doubleSlider(CommonConfig.ICE_MAZE_REGION_SCALE, 0.25, 4.0, 0.05, ValueFormat.RAW).worldReloadHint().build())
                         .group(groupBuilder("pirate_ship", IMAGE_PIRATE_SHIP)
                                 .option(Opts.intField(CommonConfig.PIRATE_SHIP_PLACEMENT_SPACING, 1, 512).key(NAME_PLACEMENT_SPACING).anyReloadHint().build())
                                 .option(Opts.intField(CommonConfig.PIRATE_SHIP_PLACEMENT_SEPARATION, 1, 64).key(NAME_PLACEMENT_SEPARATION).anyReloadHint().build())

@@ -1,6 +1,7 @@
 package dev.obscuria.aquamirae.common.region.feature.placement;
 
 import com.mojang.serialization.MapCodec;
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.registry.AquamiraePlacementModifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -33,6 +34,8 @@ public class ChunkSampledBiomeFilter extends PlacementFilter {
 
         var minX = chunkX << 4;
         var minZ = chunkZ << 4;
+        if (!IceMazeRegion.isChunkInRegion(minX, minZ)) return false;
+
         var maxX = minX + 15;
         var maxZ = minZ + 15;
 
