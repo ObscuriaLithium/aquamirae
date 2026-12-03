@@ -49,6 +49,8 @@ public final class CommonConfig {
     public static final ConfigValue<List<? extends String>> CAPTAIN_CORNELIA_ATTRIBUTES;
 
     public static final ConfigValue<List<? extends String>> ICE_MAZE_BIOMES;
+    public static final ConfigValue<Double> ICE_MAZE_COVERAGE;
+    public static final ConfigValue<Double> ICE_MAZE_REGION_SCALE;
     public static final ConfigValue<Integer> PIRATE_SHIP_PLACEMENT_SPACING;
     public static final ConfigValue<Integer> PIRATE_SHIP_PLACEMENT_SEPARATION;
     public static final ConfigValue<Integer> PIRATE_OUTPOST_PLACEMENT_SPACING;
@@ -205,6 +207,8 @@ public final class CommonConfig {
                         "minecraft:deep_frozen_ocean",
                         "minecraft:deep_cold_ocean"),
                 () -> "");
+        ICE_MAZE_COVERAGE = builder.defineDouble("ice_maze_coverage", 0.15, 0.0, 1.0);
+        ICE_MAZE_REGION_SCALE = builder.defineDouble("ice_maze_region_scale", 1.0, 0.25, 4.0);
         PIRATE_SHIP_PLACEMENT_SPACING = builder.defineInt("pirate_ship_placement_spacing", 35, 1, 512);
         PIRATE_SHIP_PLACEMENT_SEPARATION = builder.defineInt("pirate_ship_placement_separation", 10, 1, 512);
         PIRATE_OUTPOST_PLACEMENT_SPACING = builder.defineInt("pirate_outpost_placement_spacing", 18, 1, 512);

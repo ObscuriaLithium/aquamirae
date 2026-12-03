@@ -4,7 +4,8 @@
     "salt": 974248,
     "config": {
       "spacing": "@PIRATE_SHELTER_PLACEMENT_SPACING",
-      "separation": "@PIRATE_SHELTER_PLACEMENT_SEPARATION"
+      "separation": "@PIRATE_SHELTER_PLACEMENT_SEPARATION",
+      "require_ice_maze_region": true
     }
   },
   "structures": [

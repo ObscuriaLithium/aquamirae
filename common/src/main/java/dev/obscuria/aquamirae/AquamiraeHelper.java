@@ -1,14 +1,17 @@
 package dev.obscuria.aquamirae;
 
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeBiomeTags;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeEntityTypeTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.biome.Biome;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
@@ -21,7 +24,15 @@ public final class AquamiraeHelper {
     }
 
     public static boolean isIceMazeAt(LevelReader level, BlockPos pos) {
-        return level.getBiome(pos).is(AquamiraeBiomeTags.ICE_MAZE);
+        return level.getBiome(pos).is(AquamiraeBiomeTags.ICE_MAZE)
+                && IceMazeRegion.isRegionAt(pos.getX(), pos.getZ());
+    }
+
+    public static boolean isInBiomeTag(LevelReader level, BlockPos pos, TagKey<Biome> tag) {
+        var biome = level.getBiome(pos);
+        if (!biome.is(tag)) return false;
+        return !biome.is(AquamiraeBiomeTags.ICE_MAZE)
+                || IceMazeRegion.isRegionAt(pos.getX(), pos.getZ());
     }
 
     public static boolean isAffectedByDepthsFury(@Nullable Entity entity) {

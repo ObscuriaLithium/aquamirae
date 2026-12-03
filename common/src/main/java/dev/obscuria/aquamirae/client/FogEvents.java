@@ -1,6 +1,7 @@
 package dev.obscuria.aquamirae.client;
 
 import com.mojang.blaze3d.shaders.FogShape;
+import dev.obscuria.aquamirae.AquamiraeHelper;
 import dev.obscuria.aquamirae.config.ClientConfig;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeBiomeTags;
 import net.minecraft.client.Camera;
@@ -17,7 +18,7 @@ public final class FogEvents {
             ((camera, fogType, fogMode, farPlane, partialTicks, start, end, shape) -> {
                 var level = camera.getEntity().level();
                 if (!level.isRaining()) return null;
-                if (!level.getBiome(camera.getBlockPosition()).is(AquamiraeBiomeTags.HAS_BLIZZARD)) return null;
+                if (!AquamiraeHelper.isInBiomeTag(level, camera.getBlockPosition(), AquamiraeBiomeTags.HAS_BLIZZARD)) return null;
                 return FogDistanceResult.of(
                         ClientConfig.BLIZZARD_FOG_START.get().floatValue(),
                         ClientConfig.BLIZZARD_FOG_END.get().floatValue(),

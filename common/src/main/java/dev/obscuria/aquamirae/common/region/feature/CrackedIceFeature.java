@@ -1,5 +1,6 @@
 package dev.obscuria.aquamirae.common.region.feature;
 
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.common.region.feature.config.CrackedIceConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
@@ -28,6 +29,7 @@ public class CrackedIceFeature extends Feature<CrackedIceConfig> {
                 pos.set(x, context.chunkGenerator().getSeaLevel() - 1, z);
 
                 if (!level.getBiome(pos).is(config.biomeMask())) continue;
+                if (!IceMazeRegion.isCrackedIceRegionAt(x, z)) continue;
                 if (!level.isWaterAt(pos)) continue;
                 if (config.outerMask().test(x, z)
                         || (config.innerMask().test(x, z)
