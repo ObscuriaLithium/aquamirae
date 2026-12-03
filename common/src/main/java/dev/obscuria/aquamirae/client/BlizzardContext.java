@@ -1,6 +1,7 @@
 package dev.obscuria.aquamirae.client;
 
 import dev.obscuria.aquamirae.client.sound.BlizzardSoundInstance;
+import dev.obscuria.aquamirae.AquamiraeHelper;
 import dev.obscuria.aquamirae.config.ClientConfig;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeBiomeTags;
 import net.minecraft.client.Minecraft;
@@ -43,8 +44,7 @@ public final class BlizzardContext {
         }
 
         BlockPos pos = BlockPos.containing(camX, camY, camZ);
-        var biome = level.getBiome(pos);
-        active = biome.is(AquamiraeBiomeTags.HAS_BLIZZARD);
+        active = AquamiraeHelper.isInBiomeTag(level, pos, AquamiraeBiomeTags.HAS_BLIZZARD);
 
         if (!active) {
             speedFactor = 1f;

@@ -4,9 +4,11 @@ import dev.obscuria.aquamirae.AquamiraeHelper;
 import dev.obscuria.aquamirae.api.common.ability.AbilityHelper;
 import dev.obscuria.aquamirae.client.AquamiraeClient;
 import dev.obscuria.aquamirae.common.ability.armor.SalvagerArmorFullSetAbility;
+import dev.obscuria.aquamirae.registry.AquamiraeCriteriaTriggers;
 import dev.obscuria.aquamirae.registry.AquamiraeEffects;
 import dev.obscuria.aquamirae.registry.AquamiraeSounds;
 import dev.obscuria.aquamirae.registry.AquamiraeAbilitySets;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -24,6 +26,15 @@ public final class HookPlayer {
     public static void tick(Player player) {
         tickSalvagerArmor(player);
         tickIceMazeAmbience(player);
+        tickIceMazeAdvancement(player);
+    }
+
+    private static void tickIceMazeAdvancement(Player player) {
+        if (player instanceof ServerPlayer serverPlayer
+                && (serverPlayer.tickCount & 15) == 0
+                && AquamiraeHelper.isInIceMaze(serverPlayer)) {
+            AquamiraeCriteriaTriggers.IN_ICE_MAZE.trigger(serverPlayer);
+        }
     }
 
     private static void tickSalvagerArmor(Player player) {

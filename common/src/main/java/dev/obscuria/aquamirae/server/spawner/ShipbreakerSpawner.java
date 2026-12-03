@@ -1,5 +1,6 @@
 package dev.obscuria.aquamirae.server.spawner;
 
+import dev.obscuria.aquamirae.AquamiraeHelper;
 import dev.obscuria.aquamirae.config.CommonConfig;
 import dev.obscuria.aquamirae.network.ClientboundTestPayload;
 import dev.obscuria.aquamirae.registry.tags.AquamiraeBiomeTags;
@@ -34,7 +35,7 @@ public final class ShipbreakerSpawner implements CustomSpawner {
         var players = new ArrayList<>(level.players());
         Collections.shuffle(players);
         for (var player : players) {
-            if (!level.getBiome(player.blockPosition()).is(AquamiraeBiomeTags.SPAWNS_SHIPBREAKER)) continue;
+            if (!AquamiraeHelper.isInBiomeTag(level, player.blockPosition(), AquamiraeBiomeTags.SPAWNS_SHIPBREAKER)) continue;
             ShipbreakerEvent.trigger(level, player.position());
             FragmentumNetworking.sendTo(player, ClientboundTestPayload.EARTHQUAKE);
             return true;
