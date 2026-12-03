@@ -1,11 +1,15 @@
 package dev.obscuria.aquamirae.common.region.structure;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.obscuria.aquamirae.common.region.IceMazeRegion;
 import dev.obscuria.aquamirae.config.reference.IntConfigReference;
 import dev.obscuria.aquamirae.registry.AquamiraeStructurePlacements;
 import lombok.Getter;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
@@ -29,6 +33,15 @@ public class ConfigurableStructurePlacement extends RandomSpreadStructurePlaceme
     }
 
     @Override
+    protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int chunkX, int chunkZ) {
+        if (!super.isPlacementChunk(state, chunkX, chunkZ)) return false;
+        if (!config.requireIceMazeRegion()) return true;
+        return IceMazeRegion.isRegionAt(
+                SectionPos.sectionToBlockCoord(chunkX, 8),
+                SectionPos.sectionToBlockCoord(chunkZ, 8));
+    }
+
+    @Override
     public StructurePlacementType<ConfigurableStructurePlacement> type() {
         return AquamiraeStructurePlacements.CONFIGURABLE_RANDOM_SPREAD;
     }
@@ -43,7 +56,8 @@ public class ConfigurableStructurePlacement extends RandomSpreadStructurePlaceme
     public record Config(
             IntConfigReference spacing,
             IntConfigReference separation,
-            RandomSpreadType spreadType
+            RandomSpreadType spreadType,
+            boolean requireIceMazeRegion
     ) {
 
         public static final MapCodec<Config> CODEC;
@@ -60,7 +74,8 @@ public class ConfigurableStructurePlacement extends RandomSpreadStructurePlaceme
             CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
                     IntConfigReference.CODEC.fieldOf("spacing").forGetter(Config::spacing),
                     IntConfigReference.CODEC.fieldOf("separation").forGetter(Config::separation),
-                    RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(Config::spreadType)
+                    RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(Config::spreadType),
+                    Codec.BOOL.optionalFieldOf("require_ice_maze_region", false).forGetter(Config::requireIceMazeRegion)
             ).apply(builder, Config::new));
         }
     }

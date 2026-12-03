@@ -1,6 +1,6 @@
 {
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "aquamirae:ice_maze_random_spread",
     "salt": 9191766080,
     "spacing": 4,
     "separation": 0

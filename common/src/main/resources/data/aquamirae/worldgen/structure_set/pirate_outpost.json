@@ -4,7 +4,8 @@
     "salt": 346836,
     "config": {
       "spacing": "@PIRATE_OUTPOST_PLACEMENT_SPACING",
-      "separation": "@PIRATE_OUTPOST_PLACEMENT_SEPARATION"
+      "separation": "@PIRATE_OUTPOST_PLACEMENT_SEPARATION",
+      "require_ice_maze_region": true
     }
   },
   "structures": [
